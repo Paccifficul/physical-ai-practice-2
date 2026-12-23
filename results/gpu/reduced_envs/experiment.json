@@ -1,0 +1,35 @@
+{
+  "args": {
+    "exp_name": "/mnt/c/Users/eliza/Desktop/\u0443\u043d\u0438\u0432\u0435\u0440/PhysAI_Y/ap-physicalai-1/results/gpu/reduced_envs",
+    "num_envs": 128,
+    "max_iters": 1001,
+    "device": "cuda:0",
+    "resume": null,
+    "save_interval": 1000,
+    "seed": 1,
+    "reward_scale": null
+  },
+  "device": "cuda:0",
+  "num_envs": 128,
+  "jax_devices": [
+    "cuda:0"
+  ],
+  "env": {
+    "action_repeat": 1,
+    "action_scale": 0.04,
+    "ctrl_dt": 0.02,
+    "episode_length": 150,
+    "impl": "jax",
+    "nconmax": 49152,
+    "njmax": 128,
+    "reward_config": {
+      "scales": {
+        "box_target": 8.0,
+        "gripper_box": 4.0,
+        "no_floor_collision": 0.25,
+        "robot_target_qpos": 0.3
+      }
+    },
+    "sim_dt": 0.005
+  }
+}

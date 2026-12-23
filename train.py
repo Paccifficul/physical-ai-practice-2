@@ -46,6 +46,8 @@ def parse_args() -> argparse.Namespace:
                         help="Интервал сохранения чекпоинтов (default: 50)")
     parser.add_argument("--seed", type=int, default=1,
                         help="Random seed (default: 1)")
+    parser.add_argument("--reward-scale", nargs=2, metavar=("KEY", "VALUE"),
+                        help="Override exactly one environment reward weight.")
     return parser.parse_args()
 
 
@@ -83,6 +85,16 @@ def main():
 
     env_cfg = registry.get_default_config(ENV_NAME)
     apply_mjx_overrides_to_playground_cfg(env_cfg)
+    if args.reward_scale:
+        key, value = args.reward_scale
+        if key not in env_cfg.reward_config.scales:
+            raise ValueError(f"Unknown reward scale: {key}")
+        with env_cfg.unlocked():
+            env_cfg.reward_config.scales[key] = float(value)
+    with open(os.path.join(log_dir, "experiment.json"), "w", encoding="utf-8") as file:
+        json.dump({"args": vars(args), "device": device, "num_envs": num_envs,
+                   "jax_devices": [str(item) for item in jax.devices()],
+                   "env": env_cfg.to_dict()}, file, indent=2, default=str)
     raw_env = registry.load(ENV_NAME, config=env_cfg)
 
     brax_env = wrapper_torch.RSLRLBraxWrapper(
